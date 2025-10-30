@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotação do Dólar - AwesomeAPI</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #fff;
+      --primary: #007bff;
+      --text: #333;
+      --radius: 10px;
+      --shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: var(--card);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 30px;
+      width: 320px;
+      text-align: center;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      color: var(--primary);
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    .valor {
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #28a745;
+    }
+
+    .info {
+      font-size: 1rem;
+      margin: 6px 0;
+    }
+
+    button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Cotação do Dólar</h1>
+    <div id="valor" class="valor">R$ --,--</div>
+    <div class="info" id="maior">Maior do dia: --</div>
+    <div class="info" id="menor">Menor do dia: --</div>
+    <button id="btnAtualizar">Atualizar</button>
+    <footer>Fonte: AwesomeAPI</footer>
+  </div>
+
+  <script>
+    async function carregarCotacao() {
+      try {
+        const resposta = await fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL");
+        const dados = await resposta.json();
+        const dolar = dados.USDBRL;
+
+        document.getElementById("valor").textContent = `R$ ${parseFloat(dolar.bid).toFixed(2)}`;
+        document.getElementById("maior").textContent = `Maior do dia: R$ ${parseFloat(dolar.high).toFixed(2)}`;
+        document.getElementById("menor").textContent = `Menor do dia: R$ ${parseFloat(dolar.low).toFixed(2)}`;
+      } catch (erro) {
+        document.getElementById("valor").textContent = "Erro ao carregar dados.";
+        console.error("Erro:", erro);
+      }
+    }
+
+    document.getElementById("btnAtualizar").addEventListener("click", carregarCotacao);
+    carregarCotacao(); // carrega automaticamente ao abrir
+  </script>
+</body>
+</html>
